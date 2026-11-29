@@ -19,6 +19,8 @@ def add_announcement(title, description, vähimmäismäärä, user_id, classes):
 
     announcement_id = db.last_insert_id()
 
+    all_classes = get_all_classes()
+
     sql = "INSERT INTO announcement_classes (announcement_id, title, value) VALUES (?, ?, ?)"
     for title, value in classes:
         db.execute(sql, [announcement_id, title, value])
