@@ -19,7 +19,6 @@ def add_announcement(title, description, vähimmäismäärä, user_id, classes):
 
     announcement_id = db.last_insert_id()
 
-    all_classes = get_all_classes()
 
     sql = "INSERT INTO announcement_classes (announcement_id, title, value) VALUES (?, ?, ?)"
     for title, value in classes:
@@ -58,8 +57,9 @@ def update_announcement(announcement_id, title, description, vähimmäismäärä
         db.execute(sql, [announcement_id, title, value])
 
 def remove_announcement(announcement_id):
-    sql = "DELETE FROM announcements WHERE id = ?"
-
+    sql = "DELETE FROM announcements_classes WHERE announcement_id = ?"
+    db.execute(sql, [announcement_id])
+    sql ="DELETE FROM announcements WHERE id = ?"
     db.execute(sql, [announcement_id])
 
 def find_announcements(query):
