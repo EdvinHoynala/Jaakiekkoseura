@@ -86,7 +86,13 @@ def edit_announcement(announcement_id):
         abort(404)
     if announcement["user_id"] != session["user_id"]:
         abort(403)
-    return render_template("edit_announcement.html", announcement=announcement)
+        all_classes = announcements.get_all_classes()
+        classes = {}
+        for my_class in all_classes:
+            classes[my_class] = ""
+        for entry in announcements.get_classes(announcement_id):
+            classes[entry["title"]] = entry["value"]
+        return render_template("edit_announcement.html", announcement=announcement, classes=classes, all_classes=all_classes)
 
 @app.route("/update_announcement", methods=["POST"])
 def update_announcement():
@@ -103,9 +109,16 @@ def update_announcement():
     description = request.form["description"]
     if not description or len(description) > 1000:
         abort(403)
+
+    classes = []
+    for entry in request.form.getlist("classes"):
+         if entry:
+            parts = entry.split(":")
+            classes.append((parts[0], parts[1]))
+
     vähimmäismäärä = request.form["vähimmäismäärä"]
 
-    announcements.update_announcement(announcement_id, title, description, vähimmäismäärä)
+    announcements.update_announcement(announcement_id, title, description, vähimmäismäärä, classes)
 
     return redirect("/page/" + str(announcement_id))
 

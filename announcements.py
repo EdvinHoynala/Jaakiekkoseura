@@ -42,11 +42,18 @@ def get_announcement(announcement_id):
     result = db.query(sql, [announcement_id])
     return result[0] if result else None
 
-def update_announcement(announcement_id, title, description, vähimmäismäärä):
+def update_announcement(announcement_id, title, description, vähimmäismäärä, classes):
     sql = """UPDATE announcements SET title = ?, description = ?, vähimmäismäärä = ?
     WHERE id = ?"""
 
     db.execute(sql, [title, description, vähimmäismäärä, announcement_id])
+
+    sql ="DELETE FROM announcement_classes WHERE announcement_id = ?"
+    db.execute(sql, [announcement_id])
+
+    sql ="INSERT INTO announcement_classes (announcement_id, title, value) VALUES (?, ?, ?)"
+    for title, value in classes:
+        db.execute(sql, [announcement_id, title, value])
 
 def remove_announcement(announcement_id):
     sql = "DELETE FROM announcements WHERE id = ?"
