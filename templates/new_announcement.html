@@ -30,6 +30,7 @@
       Pelaajien vähimmäismäärä: <br />
       <input type="text" name="vähimmäismäärä" size="2" maxlength="2" pattern="[1-9]|1[0-9]|20" required/> KPL
     </p>
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
     <input type="submit" value="Luo ilmoitus" />
   </form>
 </body>

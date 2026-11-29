@@ -7,12 +7,17 @@ import sqlite3
 import announcements
 import re
 import users
+import secrets
 
 app = Flask(__name__)
 app.secret_key = config.secret_key
 
 def check_login():
     if "user_id" not in session:
+        abort(403)
+
+def check_csrf():
+    if "csrf_token" not in request.form or request.form["csrf_token"] != session["csrf_token"]:
         abort(403)
 
 
@@ -57,6 +62,7 @@ def new_item():
 @app.route("/create_announcement", methods=["POST"])
 def create_announcement():
     check_login()
+    check_csrf()
     title = request.form["title"]
     if not title or len(title) > 50:
         abort(403)
@@ -81,6 +87,7 @@ def create_announcement():
 @app.route("/create_checkin", methods=["POST"])
 def create_checkin():
     check_login()
+    check_csrf()
 
     amount = request.form["amount"]
     if not re.search("^[12]$", amount):
@@ -118,6 +125,7 @@ def edit_announcement(announcement_id):
 @app.route("/update_announcement", methods=["POST"])
 def update_announcement():
     check_login()
+    check_csrf()
     announcement_id = request.form["announcement_id"]
     announcement = announcements.get_announcement(announcement_id)
     if not announcement:
@@ -152,15 +160,17 @@ def update_announcement():
 @app.route("/remove_announcement/<int:announcement_id>", methods=["GET", "POST"])
 def remove_announcement(announcement_id):
     check_login()
+    announcement = announcements.get_announcement(announcement_id)
+    if not announcement:
+        abort(404)
+    if announcement["user_id"] != session["user_id"]:
+        abort(403)
+
     if request.method == "GET":
-        announcement = announcements.get_announcement(announcement_id)
-        if not announcement:
-            abort(404)
-        if announcement["user_id"] != session["user_id"]:
-                abort(403)
         return render_template("remove_announcement.html", announcement=announcement)
 
     if request.method == "POST":
+        check_csrf()
         if "remove" in request.form:
             announcements.remove_announcement(announcement_id)
             return redirect("/")
@@ -201,6 +211,7 @@ def login():
         if user_id:
             session["user_id"] = user_id
             session["username"] = username
+            session["csrf_token"] = secrets.token_hex(16)
             return redirect("/")
         else:
             return "VIRHE: väärä tunnus tai salasana"

@@ -42,6 +42,7 @@
     Ilmoittautuminen:
     <input type="text" name="amount" size="1" maxlength="1" pattern="[12]" required /> KPL
     <input type="hidden" name="announcement_id" value="{{ announcement.id }}" />
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
     <input type="submit" value="Ilmoittaudu" />
   </form>
   <p>
