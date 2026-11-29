@@ -24,6 +24,23 @@ def add_announcement(title, description, vähimmäismäärä, user_id, classes):
     for title, value in classes:
         db.execute(sql, [announcement_id, title, value])
 
+def add_checkin(announcement_id, user_id, amount):
+    sql = "INSERT INTO check_ins (announcement_id, user_id, amount) VALUES (?, ?, ?)"
+    db.execute(sql, [announcement_id, user_id, amount])
+
+def get_checkins(announcement_id):
+    sql = """SELECT check_ins.amount, users.id, users.username
+             FROM check_ins, users
+             WHERE check_ins.announcement_id = ? AND check_ins.user_id = users.id
+             ORDER BY check_ins.id DESC"""
+    return db.query(sql, [announcement_id])
+
+def has_checked_in(announcement_id, user_id):
+    sql = "SELECT id FROM check_ins WHERE announcement_id = ? AND user_id = ?"
+    result = db.query(sql, [announcement_id, user_id])
+    return bool(result)
+
+
 def get_classes(announcement_id):
     sql ="SELECT title, value FROM announcement_classes WHERE announcement_id = ?"
     return db.query(sql, [announcement_id])

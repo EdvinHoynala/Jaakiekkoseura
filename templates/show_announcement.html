@@ -31,6 +31,19 @@
     </ul>
   </p>
   {% endif %}
+  <h2>Ilmoittautumiset</h2>
+  <ul>
+    {% for checkin in checkins %}
+    <li>{{ checkin.amount }} KPL, <a href="/user/{{ checkin.id }}">{{ checkin.username }}</a></li>
+    {% endfor %}
+  </ul>
+  <h2>Uusi ilmoittautuminen</h2>
+  <form action="/create_checkin" method="post">
+    Ilmoittautuminen:
+    <input type="text" name="amount" size="1" maxlength="1" pattern="[12]" required /> KPL
+    <input type="hidden" name="announcement_id" value="{{ announcement.id }}" />
+    <input type="submit" value="Ilmoittaudu" />
+  </form>
   <p>
     <a href="/">Takaisin etusivulle</a>
   </p>

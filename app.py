@@ -45,7 +45,8 @@ def show_announcement(announcement_id):
     if not announcement:
         abort(404)
     classes = announcements.get_classes(announcement_id)
-    return render_template("show_announcement.html", announcement=announcement, classes=classes)
+    checkins = announcements.get_checkins(announcement_id)
+    return render_template("show_announcement.html", announcement=announcement, classes=classes, checkins=checkins)
 
 @app.route("/new_announcement")
 def new_item():
@@ -77,6 +78,26 @@ def create_announcement():
 
     return redirect("/")
 
+@app.route("/create_checkin", methods=["POST"])
+def create_checkin():
+    check_login()
+
+    amount = request.form["amount"]
+    if not re.search("^[12]$", amount):
+        abort(403)
+    announcement_id = request.form["announcement_id"]
+    announcement = announcements.get_announcement(announcement_id)
+    if not announcement:
+        abort(403)
+    user_id = session["user_id"]
+
+    if announcements.has_checked_in(announcement_id, user_id):
+        abort(403)
+
+    announcements.add_checkin(announcement_id, user_id, amount)
+
+    return redirect("/page/" + str(announcement_id))
+
 
 @app.route("/edit_announcement/<int:announcement_id>")
 def edit_announcement(announcement_id):
@@ -86,13 +107,13 @@ def edit_announcement(announcement_id):
         abort(404)
     if announcement["user_id"] != session["user_id"]:
         abort(403)
-        all_classes = announcements.get_all_classes()
-        classes = {}
-        for my_class in all_classes:
-            classes[my_class] = ""
-        for entry in announcements.get_classes(announcement_id):
-            classes[entry["title"]] = entry["value"]
-        return render_template("edit_announcement.html", announcement=announcement, classes=classes, all_classes=all_classes)
+    all_classes = announcements.get_all_classes()
+    classes = {}
+    for my_class in all_classes:
+        classes[my_class] = ""
+    for entry in announcements.get_classes(announcement_id):
+        classes[entry["title"]] = entry["value"]
+    return render_template("edit_announcement.html", announcement=announcement, classes=classes, all_classes=all_classes)
 
 @app.route("/update_announcement", methods=["POST"])
 def update_announcement():
@@ -162,8 +183,8 @@ def create():
 
     try:
         users.create_user(username, password1)
-    except:
-        sqlite3.Integrity
+        return redirect("/login")
+    except sqlite3.IntegrityError:
         return "VIRHE: tunnus on jo varattu"
 
 

@@ -12,6 +12,13 @@ CREATE TABLE announcements (
     user_id INTEGER REFERENCES users
 );
 
+CREATE TABLE check_ins (
+    id INTEGER PRIMARY KEY,
+    announcement_id INTEGER REFERENCES announcements,
+    user_id INTEGER REFERENCES users,
+    amount INTEGER
+);
+
 CREATE TABLE classes (
     id INTEGER PRIMARY KEY,
     title TEXT,
