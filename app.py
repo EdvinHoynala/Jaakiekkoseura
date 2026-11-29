@@ -50,7 +50,8 @@ def show_announcement(announcement_id):
 @app.route("/new_announcement")
 def new_item():
     check_login()
-    return render_template("new_announcement.html")
+    classes = announcements.get_all_classes()
+    return render_template("new_announcement.html", classes=classes)
 
 @app.route("/create_announcement", methods=["POST"])
 def create_announcement():
@@ -67,16 +68,15 @@ def create_announcement():
     user_id = session["user_id"]
 
     classes = []
-    location = request.form["location"]
-    if location:
-        classes.append(("Sijainti", location))
-    playlevel = request.form["playlevel"]
-    if playlevel:
-        classes.append(("Pelitaso", playlevel))
+    for entry in request.form.getlist("classes"):
+        if entry:
+            parts = entry.split(":")
+            classes.append((parts[0], parts[1]))
 
     announcements.add_announcement(title, description, vähimmäismäärä, user_id, classes)
 
     return redirect("/")
+
 
 @app.route("/edit_announcement/<int:announcement_id>")
 def edit_announcement(announcement_id):

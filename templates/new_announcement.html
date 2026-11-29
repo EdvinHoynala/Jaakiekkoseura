@@ -15,28 +15,21 @@
       Kuvaus: <br />
       <textarea rows="10" cols="60" name="description" maxlength="1000" required></textarea>
     </p>
+    {% for class in classes %}
     <p>
+      {{ class }}: <br />
+      <select name="classes">
+        <option value="">(Valitse)</option>
+      {% for option in classes[class] %}
+        <option value="{{ class }}:{{ option }}">{{ option }}</option>
+      {% endfor %}
+      </select>
+      </p>
+      {% endfor %}
+      <p>
       Pelaajien vähimmäismäärä: <br />
       <input type="text" name="vähimmäismäärä" size="2" maxlength="2" pattern="[89]|1[0-9]|20" required/> KPL
     </p>
-    <p>
-     Sijainti : <br />
-      <select name="location">
-        <option value="">(Valitse)</option>
-        <option value="Veikkaus Areena">Veikkaus Areena</option>
-        <option value="Metro Areena">Metro Areena</option>
-        <option value="Helsingin Jäähalli">Helsingin Jäähalli</option>
-      </select>
-      </p>
-      <p>
-     Pelitaso : <br />
-      <select name="playlevel">
-        <option value="">(Valitse)</option>
-        <option value="Aloittelijat">Aloittelijat</option>
-        <option value="Keskitasoiset">Keskitasoiset</option>
-        <option value="Edistyneet">Edistyneet</option>
-      </select>
-      </p>
     <input type="submit" value="Luo ilmoitus" />
   </form>
 </body>
