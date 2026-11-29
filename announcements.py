@@ -1,8 +1,18 @@
 import db
 
-def add_announcement(title, description, vähimmäismäärä, user_id):
+def add_announcement(title, description, vähimmäismäärä, user_id, classes):
     sql = "INSERT INTO announcements (title, description, vähimmäismäärä, user_id) VALUES (?, ?, ?, ?)"
     db.execute(sql, [title, description, vähimmäismäärä, user_id])
+
+    announcement_id = db.last_insert_id()
+
+    sql = "INSERT INTO announcement_classes (announcement_id, title, value) VALUES (?, ?, ?)"
+    for title, value in classes:
+        db.execute(sql, [announcement_id, title, value])
+
+def get_classes(announcement_id):
+    sql ="SELECT title, value FROM announcement_classes WHERE announcement_id = ?"
+    return db.query(sql, [announcement_id])
 
 def get_announcements():
     sql = "SELECT id, title FROM announcements ORDER BY id DESC"

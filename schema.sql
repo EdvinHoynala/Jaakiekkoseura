@@ -11,3 +11,11 @@ CREATE TABLE announcements (
     vähimmäismäärä INTEGER,
     user_id INTEGER REFERENCES users
 );
+
+CREATE TABLE announcement_classes (
+    id INTEGER PRIMARY KEY,
+    announcement_id INTEGER REFERENCES announcements,
+    title TEXT,
+    value TEXT
+
+);

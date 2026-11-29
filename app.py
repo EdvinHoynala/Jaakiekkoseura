@@ -44,7 +44,8 @@ def show_announcement(announcement_id):
     announcement = announcements.get_announcement(announcement_id)
     if not announcement:
         abort(404)
-    return render_template("show_announcement.html", announcement=announcement)
+    classes = announcements.get_classes(announcement_id)
+    return render_template("show_announcement.html", announcement=announcement, classes=classes)
 
 @app.route("/new_announcement")
 def new_item():
@@ -65,7 +66,15 @@ def create_announcement():
         abort(403)
     user_id = session["user_id"]
 
-    announcements.add_announcement(title, description, vähimmäismäärä, user_id)
+    classes = []
+    location = request.form["location"]
+    if location:
+        classes.append(("Sijainti", location))
+    playlevel = request.form["playlevel"]
+    if playlevel:
+        classes.append(("Pelitaso", playlevel))
+
+    announcements.add_announcement(title, description, vähimmäismäärä, user_id, classes)
 
     return redirect("/")
 

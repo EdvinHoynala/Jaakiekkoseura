@@ -21,6 +21,16 @@
   <p>
     Ilmoittaja: <a href="/user/{{ announcement.user_id}}">{{ announcement.username }}</a>
   </p>
+  {% if classes %}
+  <p>
+    Luokat:
+    <ul>
+      {% for class in classes %}
+      <li>{{ class.title }}: {{ class.value }}</li>
+      {% endfor %}
+    </ul>
+  </p>
+  {% endif %}
   <p>
     <a href="/">Takaisin etusivulle</a>
   </p>
