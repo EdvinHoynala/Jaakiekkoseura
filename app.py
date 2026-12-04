@@ -70,7 +70,7 @@ def create_announcement():
     if not description or len(description) > 1000:
         abort(403)
     vähimmäismäärä = request.form["vähimmäismäärä"]
-    if not re.search("^([89]|1[0-9]|20)$", vähimmäismäärä):
+    if not re.search("^([1-9]|1[0-9]|20)$", vähimmäismäärä):
         abort(403)
     user_id = session["user_id"]
 
