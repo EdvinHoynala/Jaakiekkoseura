@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html>
+{% extends "layout.html" %}
 
-<head>
-  <title>Ilmoituksen poistaminen</title>
-</head>
-<body>
+{% block title %}Ilmoituksen poistaminen{% endblock %}
+
+{% block content %}
   <h1>Ilmoituksen poistaminen</h1>
   <p>Ilmoituksen nimi: {{ announcement.title }}</p>
   <p>Haluatko varmasti poistaa tämän ilmoituksen?</p>
@@ -13,6 +11,4 @@
     <input type="submit" name="remove" value="Poista ilmoitus">
     <input type="submit" name="back" value="Palaa takaisin">
   </form>
-</body>
-
-</html>
+{% endblock %}

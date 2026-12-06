@@ -1,25 +1,26 @@
-<!DOCTYPE html>
-<html>
+{% extends "layout.html" %}
 
-<head>
-  <title>Rekisteröinti</title>
-</head>
-<body>
+{% block title %}Rekisteröinti{% endblock %}
+
+{% block content %}
+  <h1>Luo tunnus</h1>
   <form action="/create" method="post">
     <p>
       Tunnus: <br />
-      <input type="text" name="username" />
+      <input type="text" name="username" maxlength="30" required />
     </p>
     <p>
-      Salasana: <br />
-      <input type="password" name="password1" />
+      Salasana (vähintään 4 merkkiä): <br />
+      <input type="password" name="password1" minlength="4" required />
     </p>
     <p>
       Salasana uudestaan: <br />
-      <input type="password" name="password2" />
+      <input type="password" name="password2" minlength="4" required />
     </p>
     <input type="submit" value="Luo tunnus" />
   </form>
-</body>
-
-</html>
+  <p>
+    <a href="/login">Kirjaudu sisään</a> |
+    <a href="/">Takaisin etusivulle</a>
+  </p>
+{% endblock %}

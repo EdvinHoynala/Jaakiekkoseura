@@ -1,14 +1,12 @@
-<!DOCTYPE html>
-<html>
+{% extends "layout.html" %}
 
-<head>
-  <title>{{ announcement.title }}</title>
-</head>
-<body>
+{% block title %}{{ announcement.title }}{% endblock %}
+
+{% block content %}
   <h1>{{ announcement.title }}</h1>
   {% if session.user_id == announcement.user_id %}
   <p>
-    <a href="/edit_announcement/{{ announcement.id }}">Muokkaa ilmoitusta</a>
+    <a href="/edit_announcement/{{ announcement.id }}">Muokkaa ilmoitusta</a> |
     <a href="/remove_announcement/{{ announcement.id }}">Poista ilmoitus</a>
   </p>
   {% endif %}
@@ -19,35 +17,36 @@
     Tarvittava pelaajien vähimmäismäärä: {{ announcement.vähimmäismäärä }} KPL
   </p>
   <p>
-    Ilmoittaja: <a href="/user/{{ announcement.user_id}}">{{ announcement.username }}</a>
+    Ilmoittaja: <a href="/user/{{ announcement.user_id }}">{{ announcement.username }}</a>
   </p>
   {% if classes %}
-  <p>
-    Luokat:
-    <ul>
-      {% for class in classes %}
-      <li>{{ class.title }}: {{ class.value }}</li>
-      {% endfor %}
-    </ul>
-  </p>
+  <p>Luokat:</p>
+  <ul>
+    {% for class in classes %}
+    <li>{{ class.title }}: {{ class.value }}</li>
+    {% endfor %}
+  </ul>
   {% endif %}
+
   <h2>Ilmoittautumiset</h2>
   <ul>
     {% for checkin in checkins %}
     <li>{{ checkin.amount }} KPL, <a href="/user/{{ checkin.id }}">{{ checkin.username }}</a></li>
     {% endfor %}
   </ul>
+
+  {% if session.user_id and not user_checked_in %}
   <h2>Uusi ilmoittautuminen</h2>
   <form action="/create_checkin" method="post">
-    Ilmoittautuminen:
+    Ilmoittautuminen (1–2 pelaajaa):
     <input type="text" name="amount" size="1" maxlength="1" pattern="[12]" required /> KPL
     <input type="hidden" name="announcement_id" value="{{ announcement.id }}" />
     <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
     <input type="submit" value="Ilmoittaudu" />
   </form>
+  {% endif %}
+
   <p>
     <a href="/">Takaisin etusivulle</a>
   </p>
-</body>
-
-</html>
+{% endblock %}

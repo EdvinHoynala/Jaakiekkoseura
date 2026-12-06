@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html>
+{% extends "layout.html" %}
 
-<head>
-  <title>Muokkaa ilmoitusta</title>
-</head>
-<body>
+{% block title %}Muokkaa ilmoitusta{% endblock %}
+
+{% block content %}
   <h1>Muokkaa ilmoitusta</h1>
   <form action="/update_announcement" method="post">
     <p>
@@ -16,11 +14,11 @@
       <textarea rows="10" cols="60" name="description" maxlength="1000" required>{{ announcement.description }}</textarea>
     </p>
     <p>
-      Pelaajien vähimmäismäärä: <br />
-      <input type="text" name="vähimmäismäärä" size="2" maxlength="2" value="{{ announcement.vähimmäismäärä }}" /> KPL
+      Pelaajien vähimmäismäärä (8–20): <br />
+      <input type="text" name="vähimmäismäärä" size="2" maxlength="2" pattern="([89]|1[0-9]|20)" value="{{ announcement.vähimmäismäärä }}" required /> KPL
     </p>
     <input type="hidden" name="announcement_id" value="{{ announcement.id }}" />
-     {% for class in all_classes %}
+    {% for class in all_classes %}
     <p>
       {{ class }}: <br />
       <select name="classes">
@@ -33,11 +31,10 @@
         {% endif %}
       {% endfor %}
       </select>
-      </p>
-      {% endfor %}
-      <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
+    </p>
+    {% endfor %}
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
     <input type="submit" value="Muokkaa ilmoitusta" />
   </form>
-</body>
-
-</html>
+  <p><a href="/page/{{ announcement.id }}">Takaisin ilmoitukseen</a></p>
+{% endblock %}

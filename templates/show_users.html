@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html>
+{% extends "layout.html" %}
 
-<head>
-  <title>Käyttäjä {{ user.username }}</title>
-</head>
-<body>
+{% block title %}Käyttäjä {{ user.username }}{% endblock %}
+
+{% block content %}
   <h1>Käyttäjä {{ user.username }}</h1>
   <p>
     Käyttäjällä on yhteensä {{ announcements | count }} vuoroilmoitusta.
@@ -18,6 +16,4 @@
   <p>
     <a href="/">Takaisin</a>
   </p>
-</body>
-
-</html>
+{% endblock %}

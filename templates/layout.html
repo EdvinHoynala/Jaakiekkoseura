@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>{% block title %}Jääkiekkoseura{% endblock %}</title>
+</head>
+
+<body>
+  {% for message in get_flashed_messages() %}
+  <p><strong>{{ message }}</strong></p>
+  {% endfor %}
+
+  {% block content %}{% endblock %}
+</body>
+
+</html>
