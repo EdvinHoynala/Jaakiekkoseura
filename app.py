@@ -108,6 +108,21 @@ def add_image():
     announcements.add_image(announcement_id, image)
     return redirect("/image/" + str(announcement_id))
 
+@app.route("/remove_images", methods=["POST"])
+def remove_images():
+    check_login()
+
+    announcement_id = request.form["announcement_id"]
+    announcement = announcements.get_announcement(announcement_id)
+    if not announcement:
+            abort(404)
+    if announcement["user_id"] != session["user_id"]:
+            abort(403)
+    for image_id in request.form.getlist("image_id"):
+     announcements.remove_image(announcement_id, image_id)
+
+     return redirect("/image/" + str(announcement_id))
+
 @app.route("/new_announcement")
 def new_item():
     check_login()

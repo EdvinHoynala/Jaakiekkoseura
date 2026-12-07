@@ -48,6 +48,10 @@ def get_image(image_id):
     result = db.query(sql, [image_id])
     return result[0][0] if result else None
 
+def remove_image(announcement_id, image_id):
+    sql ="DELETE FROM images WHERE id = ? AND announcement_id = ?"
+    db.execute(sql, [image_id, announcement_id])
+
 def has_checked_in(announcement_id, user_id):
     sql = "SELECT id FROM check_ins WHERE announcement_id = ? AND user_id = ?"
     result = db.query(sql, [announcement_id, user_id])
