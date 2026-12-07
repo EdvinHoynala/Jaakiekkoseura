@@ -3,32 +3,13 @@
 {% block title %}Jääkiekkoseura{% endblock %}
 
 {% block content %}
-  <h1>Jääkiekkoseura</h1>
-
-  {% if session.username %}
-  <p>
-    Olet kirjautunut nimellä <a href="/user/{{ session.user_id }}">{{ session.username }}</a>
-  </p>
-  <p>
-    <a href="/user/{{ session.user_id }}">Oma käyttäjäsivu</a> |
-    <a href="/new_announcement">Uusi ilmoitus</a> |
-    <a href="/logout">Kirjaudu ulos</a>
-  </p>
-  {% else %}
-  <p>
-    <a href="/login">Kirjaudu sisään</a> |
-    <a href="/register">Luo tunnus</a>
-  </p>
-  {% endif %}
-
-  <p>
-    <a href="/find_announcement">Etsi ilmoitus</a>
-  </p>
-
   <h2>Ilmoitukset</h2>
-  <ul>
-    {% for announcement in announcements %}
-      <li><a href="/page/{{ announcement.id }}">{{ announcement.title }}</a></li>
-    {% endfor %}
-  </ul>
+
+  {% for announcement in announcements %}
+  <div class="announcement">
+    <a href="/page/{{ announcement.id }}">{{ announcement.title }}</a> <br />
+    Ilmoittaja: <a href="/user/{{ announcement.user_id }}">{{ announcement.username }}</a> <br />
+    Ilmoituksien määrä: {{ announcement.checkin_count }}
+  </div>
+  {% endfor %}
 {% endblock %}

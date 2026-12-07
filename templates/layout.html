@@ -3,14 +3,44 @@
 
 <head>
   <title>{% block title %}Jääkiekkoseura{% endblock %}</title>
+  <link rel="stylesheet" href="/static/main.css">
 </head>
 
 <body>
+  <div class="header">
+    <h1>Jääkiekkoseura</h1>
+  </div>
+
+  {% if session.username %}
+  <p>
+    Olet kirjautunut nimellä <a href="/user/{{ session.user_id }}">{{ session.username }}</a>
+  </p>
+  {% endif %}
+
+  <div class="nav">
+    <p>
+      <a href="/">Etusivu</a> |
+      <a href="/find_announcement">Etsi ilmoitus</a> |
+      {% if session.user_id %}
+      <a href="/new_announcement">Uusi ilmoitus</a> |
+      <a href="/user/{{ session.user_id }}">Oma sivu</a> |
+      <a href="/logout">Kirjaudu ulos</a>
+      {% else %}
+      <a href="/login">Kirjaudu sisään</a> |
+      <a href="/register">Luo tunnus</a>
+      {% endif %}
+    </p>
+  </div>
+
   {% for message in get_flashed_messages() %}
-  <p><strong>{{ message }}</strong></p>
+  <div class="info">
+    <p><strong>{{ message }}</strong></p>
+  </div>
   {% endfor %}
 
-  {% block content %}{% endblock %}
+  <div class="content">
+    {% block content %}{% endblock %}
+  </div>
 </body>
 
 </html>
