@@ -24,6 +24,8 @@ def add_announcement(title, description, vähimmäismäärä, user_id, classes):
     for title, value in classes:
         db.execute(sql, [announcement_id, title, value])
 
+    return announcement_id
+
 
 def add_checkin(announcement_id, user_id, amount):
     sql = "INSERT INTO check_ins (announcement_id, user_id, amount) VALUES (?, ?, ?)"

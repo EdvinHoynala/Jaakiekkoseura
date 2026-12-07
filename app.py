@@ -161,9 +161,9 @@ def create_announcement():
             classes.append((parts[0], parts[1]))
 
     user_id = session["user_id"]
-    announcements.add_announcement(title, description, vähimmäismäärä, user_id, classes)
+    announcement_id = announcements.add_announcement(title, description, vähimmäismäärä, user_id, classes)
     flash("Ilmoitus luotu onnistuneesti!")
-    return redirect("/")
+    return redirect("/page/" + str(announcement_id))
 
 
 @app.route("/create_checkin", methods=["POST"])
