@@ -1,4 +1,4 @@
-from flask import Flask, abort, flash, redirect, render_template, request, session
+from flask import Flask, abort, make_response, flash, redirect, render_template, request, session
 import re
 import secrets
 import announcements
@@ -48,6 +48,7 @@ def show_announcement(announcement_id):
         abort(404)
     classes = announcements.get_classes(announcement_id)
     checkins = announcements.get_checkins(announcement_id)
+    images = announcements.get_images(announcement_id)
     user_checked_in = False
     if "user_id" in session:
         user_checked_in = announcements.has_checked_in(announcement_id, session["user_id"])
@@ -57,8 +58,55 @@ def show_announcement(announcement_id):
         classes=classes,
         checkins=checkins,
         user_checked_in=user_checked_in,
+        images=images
     )
 
+@app.route("/image/<int:image_id>")
+def show_image(image_id):
+    image = announcements.get_image(image_id)
+    if not image:
+        abort(404)
+
+    response = make_response(bytes(image))
+    response.headers.set("Content-Type", "image/png")
+    return response
+
+@app.route("/images/<int:announcement_id>")
+def edit_images(announcement_id):
+    check_login()
+    announcement = announcements.get_announcement(announcement_id)
+    if not announcement:
+        abort(404)
+    if announcement["user_id"] != session["user_id"]:
+        abort(403)
+
+    images = announcements.get_images(announcement_id)
+
+    return render_template("images.html", announcement=announcement)
+
+@app.route("/add_image", methods=["POST"])
+def add_image():
+    check_login()
+
+    announcement_id = request.form["announcement_id"]
+    announcement = announcements.get_announcement(announcement_id)
+    if not announcement:
+            abort(404)
+    if announcement["user_id"] != session["user_id"]:
+            abort(403)
+
+
+    file = request.files["image"]
+    if not file.filename.endswith(".png"):
+        return "VIRHE: väärä tiedostomuoto"
+
+    image = file.read()
+    if len(image) > 100 * 1024:
+        return "VIRHE: liian suuri kuva"
+
+    user_id = session["user_id"]
+    announcements.add_image(announcement_id, image)
+    return redirect("/image/" + str(announcement_id))
 
 @app.route("/new_announcement")
 def new_item():

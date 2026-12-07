@@ -7,9 +7,13 @@
   {% if session.user_id == announcement.user_id %}
   <p>
     <a href="/edit_announcement/{{ announcement.id }}">Muokkaa ilmoitusta</a> |
-    <a href="/remove_announcement/{{ announcement.id }}">Poista ilmoitus</a>
+    <a href="/remove_announcement/{{ announcement.id }}">Poista ilmoitus</a> |
+    <a href="/images/{{ announcement.id }}">Kuvat</a>
   </p>
   {% endif %}
+  {% for image in images %}
+  <img src="/image/{{ image.id }}" />
+  {% endfor %}
   <p>
     {{ announcement.description }}
   </p>

@@ -33,3 +33,9 @@ CREATE TABLE announcement_classes (
     value TEXT
 
 );
+
+CREATE TABLE images (
+    id INTEGER PRIMARY KEY,
+    announcement_id INTEGER REFERENCES announcements,
+    image BLOB
+);

@@ -35,6 +35,19 @@ def get_checkins(announcement_id):
              ORDER BY check_ins.id DESC"""
     return db.query(sql, [announcement_id])
 
+def get_images(announcement_id):
+    sql = "SELECT id FROM images WHERE announcement_id = ?"
+    return db.query(sql, [announcement_id])
+
+def add_image(announcement_id, image):
+    sql ="INSERT INTO images (announcement_id, image) VALUES (?, ?)"
+    db.execute(sql, [image, announcement_id])
+
+def get_image(image_id):
+    sql = "SELECT image FROM images WHERE id = ?"
+    result = db.query(sql, [image_id])
+    return result[0][0] if result else None
+
 def has_checked_in(announcement_id, user_id):
     sql = "SELECT id FROM check_ins WHERE announcement_id = ? AND user_id = ?"
     result = db.query(sql, [announcement_id, user_id])

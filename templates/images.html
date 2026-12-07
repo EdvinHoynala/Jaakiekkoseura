@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}Ilmoituksen kuvat{% endblock %}
+
+{% block content %}
+  <h1>Ilmoituksen kuvat</h1>
+
+  <p>
+    Ilmoituksessa on {{ images | count }} kuvaa.
+  </p>
+
+  <h2>Lisää uusi kuva</h2>
+    <form action="/add_image" method="post" enctype="multipart/form-data">
+    <p>
+      Kuva: <input type="file" name="image" accept=".jpg" />
+    </p>
+    <input type="hidden" name="announcement_id" value="{{ announcement_id}}">
+    <input type="submit" value="Lähetä" />
+  </form>
+
+  <p>
+    <a href="/page/{{ announcement.id }}">Takaisin</a>
+  </p>
+{% endblock %}
