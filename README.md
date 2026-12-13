@@ -53,7 +53,7 @@ Sovelluksen perustoiminnot voi testata selaimessa seuraavasti:
    * Avaa luotu ilmoitus etusivulta ja testaa linkkejä **Muokkaa ilmoitusta**, **Kuvat** (PNG-kuvan lisäys ja poisto) sekä **Poista ilmoitus**.
 
 3. **Ilmoittautuminen ja haku:**
-   * Luo toinen käyttäjätunnus tai avaa olemassa oleva ilmoitus, syötä ilmoittautumismääräksi `1` tai `2` ja paina **Ilmoitaudu**.
+   * Luo toinen käyttäjätunnus tai avaa olemassa oleva ilmoitus, syötä ilmoittautumismääräksi `1` tai `2` ja paina **Ilmoittaudu**.
    * Valitse ylävalikosta **Etsi ilmoitus** ja hae ilmoituksia hakusanalla.
 
 4. **Koodin laadun tarkistus (Pylint):**
@@ -61,7 +61,6 @@ Sovelluksen perustoiminnot voi testata selaimessa seuraavasti:
    pylint *.py
    ```
 
-   **Seed.py Raportti**
    ## Sovelluksen tehokkuus (suuren tietomäärän käsittely)
 
 Sovelluksen suorituskykyä suuren tietomäärän kanssa testattiin luomalla `seed.py`-skriptin avulla testitietokanta, jossa oli **1 000 käyttäjää**, **100 000 jäävuoroilmoitusta** ja **1 000 000 pelaajailmoittautumista**. Lisäksi etusivulle toteutettiin ilmoitusten sivutus (10 ilmoitusta sivua kohden).

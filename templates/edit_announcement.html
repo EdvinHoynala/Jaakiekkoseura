@@ -19,14 +19,14 @@
     <input type="text" name="min_players" id="min_players" size="2" maxlength="2" pattern="([89]|1[0-9]|20)" value="{{ announcement.min_players or '' }}" required />
   </p>
 
-  {% for class_title, options in all_classes.items() %}
+  {% for class_title, options in classes.items() %}
   <p>
     <label for="class_{{ loop.index }}">{{ class_title }}:</label><br />
     <select name="classes" id="class_{{ loop.index }}">
       <option value="">(ei valintaa)</option>
       {% for option in options %}
       <option value="{{ class_title }}:{{ option }}"
-        {% if classes and classes.get(class_title) == option %}selected{% endif %}>
+        {% if current_classes and current_classes.get(class_title) == option %}selected{% endif %}>
         {{ option }}
       </option>
       {% endfor %}
