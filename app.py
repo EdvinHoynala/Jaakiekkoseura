@@ -137,17 +137,17 @@ def create_announcement():
 
     title = request.form.get("title", "").strip()
     if not title or len(title) > 50:
-        flash("VIRHE: Otsikon on oltava 1–50 merkkiä pitkä (pelkät välilyönnit eivät kelpaa).")
+        flash("VIRHE: Otsikon on oltava 1-50 merkkiä pitkä (pelkät välilyönnit eivät kelpaa).")
         return redirect("/new_announcement")
 
     description = request.form.get("description", "").strip()
     if not description or len(description) > 1000:
-        flash("VIRHE: Kuvauksen on oltava 1–1000 merkkiä pitkä (pelkät välilyönnit eivät kelpaa).")
+        flash("VIRHE: Kuvauksen on oltava 1-1000 merkkiä pitkä (pelkät välilyönnit eivät kelpaa).")
         return redirect("/new_announcement")
 
     vähimmäismäärä = request.form.get("vähimmäismäärä", "").strip()
     if not re.search("^([89]|1[0-9]|20)$", vähimmäismäärä):
-        flash("VIRHE: Pelaajien vähimmäismäärän on oltava kokonaisluku väliltä 8–20.")
+        flash("VIRHE: Pelaajien vähimmäismäärän on oltava kokonaisluku väliltä 8-20.")
         return redirect("/new_announcement")
 
     all_classes = announcements.get_all_classes()
