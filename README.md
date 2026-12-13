@@ -1,86 +1,65 @@
-# Jääkiekkoseura
-* Sovelluksessa käyttäjät pystyvät etsimään peliseuraa jääkiekkoon. Ilmoituksessa lukee missä ja milloin pelivuoro on sekä tarvittava pelaajien määrä, jotta pelivuoro voidaan pitää.
-* Käyttäjä pystyy luomaan tunnuksen ja kirjautumaan sisään sovellukseen.
-* Käyttäjä pystyy lisäämään ilmoituksia ja muokkaamaan ja poistamaan niitä.
-* Käyttäjä näkee sovellukseen lisätyt ilmoitukset.
-* Käyttäjä pystyy etsimään ilmoituksia sen perusteella, milloin vuoro on.
-* Käyttäjäsivu näyttää, montako ilmoitusta käyttäjä on lähettänyt ja listan ilmoituksista.
-* Käyttäjä pystyy valitsemaan esimerkiksi seuraavia luokitteluja:
-* Pelipaikka: Metro Areena, Veikkaus Areena, Helsingin jäähalli
-* Pelaajan taso: aloittelija, keskitaso tai edistynyt
-* Käyttäjä pystyy ilmoittautumaan pelivuoroon. Ilmoituksessa näytetään, ketkä käyttäjät ovat ilmoittautuneet.
+# Jääkiekkoseura – Vuoro- ja harjoitusilmoitussovellus
 
+Verkkosovellus jääkiekkoseuran jäävuorojen, harjoitusten ja pelien ilmoittamiseen sekä niihin ilmoittautumiseen. Sovellus on toteutettu Pythonilla, Flask-kehyksellä ja SQLite-tietokannalla.
 
-# Välipalautus 3:
+## Sovelluksen toiminnot
 
-# Jääkiekkoseura – Pelivuoroilmoitukset
+* **Käyttäjätunnukset ja kirjautuminen:** Käyttäjä voi luoda tunnuksen, kirjautua sisään ja kirjautua ulos.
+* **Ilmoitusten hallinta:** Kirjautunut käyttäjä voi luoda uusia vuoroilmoituksia, muokata omia ilmoituksiaan ja poistaa niitä. Ilmoitukseen määritellään otsikko, kuvaus sekä tarvittava pelaajien vähimmäismäärä (8–20).
+* **Luokittelut:** Ilmoituksiin voi liittää valmiita luokitteluja (esim. sijainti ja pelitaso).
+* **Ilmoittautuminen vuoroille:** Kirjautunut käyttäjä voi ilmoittautua ilmoitettuun vuoroon (1 tai 2 pelaajaa) ja tarkastella muiden ilmoittautumisia ilmoituksen sivulla.
+* **Haku:** Käyttäjä voi etsiä ilmoituksia hakusanalla otsikon ja kuvauksen perusteella.
+* **Kuvien liittäminen:** Ilmoituksen tekijä voi lisätä ilmoitukseen PNG-muotoisia kuvia (enintään 100 kt) ja poistaa niitä.
+* **Käyttäjäsivut:** Jokaisella käyttäjällä on oma profiilisivu, josta näkee käyttäjän luomat ilmoitukset.
 
-Web-sovellus, jossa käyttäjät voivat julkaista ilmoituksia tulevista jääkiekkovuoroista ja ilmoittautua mukaan peleihin.
+## Asennus ja käynnistys
 
-## Sovelluksen keskeiset toiminnot
+1. Kloonaa repositorio tai siirry projektin juurikansioon.
 
-* **Käyttäjähallinta:** Käyttäjä voi luoda tunnuksen, kirjautua sisään ja ulos sekä tarkastella omaa ja muiden käyttäjien profiilisivua.
-* **Ilmoitukset:** Kirjautunut käyttäjä voi luoda uusia pelivuoroilmoituksia (otsikko, kuvaus, pelaajien vähimmäismäärä 8–20 sekä luokittelut), muokata omia ilmoituksiaan ja poistaa ne.
-* **Ilmoittautuminen:** Kirjautunut käyttäjä voi ilmoittautua pelivuoroon joko yksin (`1`) tai yhden kaverin kanssa (`2`). Jokainen käyttäjä voi ilmoittautua yhteen ilmoitukseen vain kerran.
-* **Haku ja selaus:** Kaikki käyttäjät voivat selata etusivun ilmoituksia, avata yksittäisen ilmoituksen tiedot ja hakea ilmoituksia hakusanalla.
-* **Tietoturva:** Sovelluksessa on estetty SQL-injektiot (parametrisoidut SQL-kyselyt), XSS-aukot (Flaskin sivupohjat ilman `safe`-filtteriä) sekä CSRF-hyökkäykset (`csrf_token`-tarkistus kaikissa kirjautuneen käyttäjän lomakkeissa).
-
----
-
-## Asennus- ja käynnistysohjeet
-
-1. **Kloonaa repositorio ja siirry projektin kansioon:**
-   ```bash
-   git clone https://github.com/EdvinHoynala/Jaakiekkoseura
-   cd Jaakiekkoseura
-   ```
-
-
-2. **Siirry projektin hakemistoon ja aktivoi virtuaaliympäristö (tarvittaessa):**
+2. Luo virtuaaliympäristö ja aktivoi se:
    ```bash
    python3 -m venv venv
    source venv/bin/activate
+   ```
+
+3. Asenna tarvittavat riippuvuudet (Flask):
+   ```bash
    pip install flask
    ```
 
-3. **Luo tietokanta ja alusta luokittelut:**
+4. Alusta SQLite-tietokanta luomalla `database.db` skeematiedostosta (ja mahdolliset alkudatat/luokittelut):
    ```bash
    sqlite3 database.db < schema.sql
-   sqlite3 database.db < init.sql
    ```
-   *(Huom: Jos luokkien `INSERT`-komennot ovat jo `schema.sql`-tiedostossa, pelkkä `sqlite3 database.db < schema.sql` riittää.)*
+   *(Jos projektissa on erillinen `init.sql`-tiedosto luokitteluille, aja myös `sqlite3 database.db < init.sql`.)*
 
-4. **Varmista `config.py`-tiedosto:**
-   Varmista, että projektin juuressa on `config.py`-tiedosto, jossa on määritelty salainen avain:
-   ```python
-   secret_key = "salainen_avain"
-   ```
-
-5. **Käynnistä sovellus:**
+5. Käynnistä sovellus:
    ```bash
    flask run
    ```
-   Sovellus avautuu selaimessa osoitteessa `http://127.0.0.1:5000`.
 
----
+6. Avaa sovellus selaimessa osoitteessa `http://127.0.0.1:5000`.
 
-## Ohjeet sovelluksen testaamiseen
+## Sovelluksen testaaminen
+
+Sovelluksen perustoiminnot voi testata selaimessa seuraavasti:
 
 1. **Tunnuksen luonti ja kirjautuminen:**
-   * Siirry rekisteröitymissivulle (`/register`), luo käyttäjätunnus ja kirjaudu sisään (`/login`).
-2. **Ilmoituksen luominen:**
-   * Klikkaa **Uusi ilmoitus** (`/new_announcement`), täytä otsikko, kuvaus, valitse haluamasi luokat ja syötä pelaajien vähimmäismääräksi luku väliltä `8–20`.
-   * Varmista, että ilmoitus ilmestyy etusivulle.
-3. **Ilmoittautuminen pelivuoroon:**
-   * Avaa luotu ilmoitus klikkaamalla sitä etusivulla (`/page/<id>`).
-   * Syötä ilmoittautumiskenttään `1` tai `2` ja paina **Ilmoittaudu**.
-   * Varmista, että ilmoittautuminen näkyy sivulla. Kokeile ilmoittautua uudelleen samalla tunnuksella – sovellus estää tuplailmoittautumisen (`403 Forbidden`).
-4. **Haku ja käyttäjäsivu:**
-   * Testaa ilmoitusten hakua hakusanalla (`/find_announcement`).
-   * Klikkaa käyttäjänimeä nähdäksesi käyttäjän profiilisivun ja hänen luomansa ilmoitukset (`/user/<id>`).
-5. **Ilmoituksen muokkaus ja poisto:**
-   * Avaa oma ilmoitus, valitse muokkaus (`/edit_announcement/<id>`), päivitä tietoja ja tallenna.
-   * Testaa lopuksi ilmoituksen poistaminen (`/remove_announcement/<id>`).
+   * Valitse ylävalikosta **Luo tunnus**, syötä käyttäjätunnus ja salasana (vähintään 4 merkkiä) ja luo tunnus.
+   * Kirjaudu sisään kohdasta **Kirjaudu sisään**.
+
+2. **Ilmoituksen luonti, muokkaus ja kuvat:**
+   * Valitse **Uusi ilmoitus**, täytä otsikko, kuvaus, pelaajien vähimmäismäärä (8–20) sekä luokittelut ja paina **Luo ilmoitus**.
+   * Avaa luotu ilmoitus etusivulta ja testaa linkkejä **Muokkaa ilmoitusta**, **Kuvat** (PNG-kuvan lisäys ja poisto) sekä **Poista ilmoitus**.
+
+3. **Ilmoittautuminen ja haku:**
+   * Luo toinen käyttäjätunnus tai avaa olemassa oleva ilmoitus, syötä ilmoittautumismääräksi `1` tai `2` ja paina **Ilmoitaudu**.
+   * Valitse ylävalikosta **Etsi ilmoitus** ja hae ilmoituksia hakusanalla.
+
+4. **Koodin laadun tarkistus (Pylint):**
+   ```bash
+   pylint *.py
+   ```
 
    
 
