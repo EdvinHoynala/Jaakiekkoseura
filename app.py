@@ -1,6 +1,7 @@
-from flask import Flask, abort, make_response, flash, redirect, render_template, request, session
 import re
 import secrets
+from flask import Flask
+from flask import abort, flash, make_response, redirect, render_template, request, session
 import announcements
 import config
 import users
@@ -15,7 +16,9 @@ def check_login():
 
 
 def check_csrf():
-    if "csrf_token" not in request.form or request.form["csrf_token"] != session.get("csrf_token"):
+    if "csrf_token" not in request.form:
+        abort(403)
+    if request.form["csrf_token"] != session["csrf_token"]:
         abort(403)
 
 
@@ -61,6 +64,7 @@ def show_announcement(announcement_id):
         images=images
     )
 
+
 @app.route("/image/<int:image_id>")
 def show_image(image_id):
     image = announcements.get_image(image_id)
@@ -70,6 +74,7 @@ def show_image(image_id):
     response = make_response(bytes(image))
     response.headers.set("Content-Type", "image/png")
     return response
+
 
 @app.route("/images/<int:announcement_id>")
 def edit_images(announcement_id):
@@ -82,19 +87,20 @@ def edit_images(announcement_id):
 
     images = announcements.get_images(announcement_id)
 
-    return render_template("images.html", announcement=announcement)
+    return render_template("images.html", announcement=announcement, images=images)
+
 
 @app.route("/add_image", methods=["POST"])
 def add_image():
     check_login()
+    check_csrf()
 
     announcement_id = request.form["announcement_id"]
     announcement = announcements.get_announcement(announcement_id)
     if not announcement:
-            abort(404)
+        abort(404)
     if announcement["user_id"] != session["user_id"]:
-            abort(403)
-
+        abort(403)
 
     file = request.files["image"]
     if not file.filename.endswith(".png"):
@@ -104,24 +110,27 @@ def add_image():
     if len(image) > 100 * 1024:
         return "VIRHE: liian suuri kuva"
 
-    user_id = session["user_id"]
     announcements.add_image(announcement_id, image)
-    return redirect("/image/" + str(announcement_id))
+    return redirect("/page/" + str(announcement_id))
+
 
 @app.route("/remove_images", methods=["POST"])
 def remove_images():
     check_login()
+    check_csrf()
 
     announcement_id = request.form["announcement_id"]
     announcement = announcements.get_announcement(announcement_id)
     if not announcement:
-            abort(404)
+        abort(404)
     if announcement["user_id"] != session["user_id"]:
-            abort(403)
-    for image_id in request.form.getlist("image_id"):
-     announcements.remove_image(announcement_id, image_id)
+        abort(403)
 
-     return redirect("/image/" + str(announcement_id))
+    for image_id in request.form.getlist("image_id"):
+        announcements.remove_image(announcement_id, image_id)
+
+    return redirect("/page/" + str(announcement_id))
+
 
 @app.route("/new_announcement")
 def new_item():
@@ -227,17 +236,17 @@ def update_announcement():
 
     title = request.form.get("title", "").strip()
     if not title or len(title) > 50:
-        flash("VIRHE: Otsikon on oltava 1–50 merkkiä pitkä.")
+        flash("VIRHE: Otsikon on oltava 1-50 merkkiä pitkä.")
         return redirect(f"/edit_announcement/{announcement_id}")
 
     description = request.form.get("description", "").strip()
     if not description or len(description) > 1000:
-        flash("VIRHE: Kuvauksen on oltava 1–1000 merkkiä pitkä.")
+        flash("VIRHE: Kuvauksen on oltava 1-1000 merkkiä pitkä.")
         return redirect(f"/edit_announcement/{announcement_id}")
 
     vähimmäismäärä = request.form.get("vähimmäismäärä", "").strip()
     if not re.search("^([89]|1[0-9]|20)$", vähimmäismäärä):
-        flash("VIRHE: Pelaajien vähimmäismäärän on oltava kokonaisluku väliltä 8–20.")
+        flash("VIRHE: Pelaajien vähimmäismäärän on oltava kokonaisluku väliltä 8-20.")
         return redirect(f"/edit_announcement/{announcement_id}")
 
     all_classes = announcements.get_all_classes()
