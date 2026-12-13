@@ -18,7 +18,7 @@
     {{ announcement.description | show_lines }}
   </p>
   <ul>
-    <li>Tarvittava pelaajien vähimmäismäärä: {{ announcement.vähimmäismäärä }} KPL</li>
+    <li>Tarvittava pelaajien vähimmäismäärä: {{ announcement.min_players }} KPL</li>
     <li>Ilmoittaja: <a href="/user/{{ announcement.user_id }}">{{ announcement.username }}</a></li>
   {% if classes %}
     {% for class in classes %}
@@ -26,13 +26,13 @@
     {% endfor %}
   {% endif %}
   </ul>
-<h2>Ilmoittautumiset</h2>
+  <h2>Ilmoittautumiset</h2>
   <ul>
     {% for checkin in checkins %}
     <li>{{ checkin.amount }} KPL, <a href="/user/{{ checkin.id }}">{{ checkin.username }}</a></li>
     {% endfor %}
   </ul>
-   {% if session.user_id %}
+  {% if session.user_id %}
   <h2>Uusi ilmoittautuminen</h2>
   <form action="/create_checkin" method="post">
     Ilmoittautuminen (1-2 pelaajaa):

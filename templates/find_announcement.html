@@ -7,7 +7,7 @@
 
   <form action="/find_announcement" method="get">
     <p>
-      Ilmoituksen hakusana: <input type="text" name="query" value="{{ query }}">
+      Ilmoituksen hakusana: <input type="text" name="query" value="{{ query or '' }}" />
     </p>
     <input type="submit" value="Lähetä">
   </form>

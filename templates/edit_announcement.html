@@ -3,7 +3,7 @@
 {% block title %}Muokkaa ilmoitusta{% endblock %}
 
 {% block content %}
-  <h2>{{ announcement.title}}</h2>
+  <h2>{{ announcement.title }}</h2>
   <h3>Muokkaa ilmoitusta</h3>
   <form action="/update_announcement" method="post">
     <p>
@@ -16,7 +16,7 @@
     </p>
     <p>
       Pelaajien vähimmäismäärä (8–20): <br />
-      <input type="text" name="vähimmäismäärä" size="2" maxlength="2" pattern="([89]|1[0-9]|20)" value="{{ announcement.vähimmäismäärä }}" required /> KPL
+      <input type="text" name="min_players" size="2" maxlength="2" pattern="([89]|1[0-9]|20)" value="{{ announcement.min_players }}" required /> KPL
     </p>
     <input type="hidden" name="announcement_id" value="{{ announcement.id }}" />
     {% for class in all_classes %}

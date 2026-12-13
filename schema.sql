@@ -8,7 +8,7 @@ CREATE TABLE announcements (
     id INTEGER PRIMARY KEY,
     title TEXT,
     description TEXT,
-    vähimmäismäärä INTEGER,
+    min_players INTEGER,
     user_id INTEGER REFERENCES users
 );
 

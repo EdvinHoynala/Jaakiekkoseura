@@ -3,8 +3,8 @@
 {% block title %}Ilmoituksen kuvat{% endblock %}
 
 {% block content %}
-<h2>{{ announcement.title}}</h2>
-  <h3>Ilmotuksen kuvat</h3>
+  <h2>{{ announcement.title }}</h2>
+  <h3>Ilmoituksen kuvat</h3>
 
   <p>
     Ilmoituksessa on {{ images | count }} kuvaa.
@@ -12,25 +12,26 @@
 
   <form action="/remove_images" method="post">
     {% for image in images %}
-    <input type="checkbox" name="image_id" value="{{ image.id}}">
-    <img src="/image/{{ image.id }}" alt="Ilmoituksen kuva" />"
+    <input type="checkbox" name="image_id" value="{{ image.id }}" />
+    <img src="/image/{{ image.id }}" alt="Ilmoituksen kuva" />
     <br />
     {% endfor %}
-    <input type="hidden" name="announcement_id" value="{{ announcement_id}}">
+    <input type="hidden" name="announcement_id" value="{{ announcement.id }}" />
     <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
     <p>
-    <input type="submit" value="Poista valitut" />
+      <input type="submit" value="Poista valitut" />
     </p>
   </form>
 
   <h4>Lisää uusi kuva</h4>
-    <form action="/add_image" method="post" enctype="multipart/form-data">
+  <form action="/add_image" method="post" enctype="multipart/form-data">
     <p>
-      Kuva: <input type="file" name="image" accept=".jpg" />
+      Kuva: <input type="file" name="image" accept=".png" />
     </p>
-    <input type="hidden" name="announcement_id" value="{{ announcement_id}}">
+    <input type="hidden" name="announcement_id" value="{{ announcement.id }}" />
     <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
     <input type="submit" value="Lähetä" />
   </form>
+
   <p><a href="/page/{{ announcement.id }}">Takaisin ilmoitukseen</a></p>
 {% endblock %}

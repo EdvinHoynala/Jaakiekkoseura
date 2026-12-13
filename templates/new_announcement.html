@@ -7,15 +7,15 @@
 <form action="/create_announcement" method="post">
   <p>
     <label for="title">Otsikko:</label> <br />
-    <input type="text" name="title" id="title" maxlength="50" required />
+    <input type="text" name="title" id="title" maxlength="50" value="{{ title }}" required />
   </p>
   <p>
     <label for="description">Kuvaus</label>: <br />
-    <textarea name="description" id="description" rows="8" cols="60" maxlength="1000" required></textarea>
+    <textarea name="description" id="description" rows="8" cols="60" maxlength="1000" required>{{ description }}</textarea>
   </p>
   <p>
-    <label for="vähimmäismäärä">Pelaajien vähimmäismäärä (8–20)</label>: <br />
-    <input type="text" name="vähimmäismäärä" id="vähimmäismäärä" size="2" maxlength="2" pattern="([89]|1[0-9]|20)" required /> KPL
+    <label for="min_players">Pelaajien vähimmäismäärä (8-20)</label>: <br />
+    <input type="text" name="min_players" id="min_players" size="2" maxlength="2" pattern="([89]|1[0-9]|20)" value="{{ min_players }}" required /> KPL
   </p>
   {% for class in classes %}
   <p>
@@ -23,7 +23,11 @@
     <select name="classes" id="class{{ class }}">
       <option value="">(valitse)</option>
     {% for option in classes[class] %}
+      {% if selected_classes and selected_classes.get(class) == option %}
+      <option value="{{ class }}:{{ option }}" selected>{{ option }}</option>
+      {% else %}
       <option value="{{ class }}:{{ option }}">{{ option }}</option>
+      {% endif %}
     {% endfor %}
     </select>
   </p>
