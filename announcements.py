@@ -109,6 +109,10 @@ def update_announcement(announcement_id, title, description, vähimmäismäärä
 
 
 def remove_announcement(announcement_id):
+    sql = "DELETE FROM check_ins WHERE announcement_id = ?"
+    db.execute(sql, [announcement_id])
+    sql = "DELETE FROM images WHERE announcement_id = ?"
+    db.execute(sql, [announcement_id])
     sql = "DELETE FROM announcement_classes WHERE announcement_id = ?"
     db.execute(sql, [announcement_id])
     sql = "DELETE FROM announcements WHERE id = ?"
