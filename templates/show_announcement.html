@@ -17,32 +17,25 @@
   <p>
     {{ announcement.description }}
   </p>
-  <p>
-    Tarvittava pelaajien vähimmäismäärä: {{ announcement.vähimmäismäärä }} KPL
-  </p>
-  <p>
-    Ilmoittaja: <a href="/user/{{ announcement.user_id }}">{{ announcement.username }}</a>
-  </p>
-  {% if classes %}
-  <p>Luokat:</p>
   <ul>
+    <li>Tarvittava pelaajien vähimmäismäärä: {{ announcement.vähimmäismäärä }} KPL</li>
+    <li>Ilmoittaja: <a href="/user/{{ announcement.user_id }}">{{ announcement.username }}</a></li>li>
+  {% if classes %}
     {% for class in classes %}
     <li>{{ class.title }}: {{ class.value }}</li>
     {% endfor %}
-  </ul>
   {% endif %}
-
-  <h2>Ilmoittautumiset</h2>
+  </ul>
+<h2>Ilmoittautumiset</h2>
   <ul>
     {% for checkin in checkins %}
     <li>{{ checkin.amount }} KPL, <a href="/user/{{ checkin.id }}">{{ checkin.username }}</a></li>
     {% endfor %}
   </ul>
-
-  {% if session.user_id and not user_checked_in %}
+   {% if session.user_id %}
   <h2>Uusi ilmoittautuminen</h2>
   <form action="/create_checkin" method="post">
-    Ilmoittautuminen (1–2 pelaajaa):
+    Ilmoittautuminen (1-2 pelaajaa):
     <input type="text" name="amount" size="1" maxlength="1" pattern="[12]" required /> KPL
     <input type="hidden" name="announcement_id" value="{{ announcement.id }}" />
     <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
