@@ -3,7 +3,8 @@
 {% block title %}Muokkaa ilmoitusta{% endblock %}
 
 {% block content %}
-  <h1>Muokkaa ilmoitusta</h1>
+  <h2>{{ announcement.title}}</h2>
+  <h3>Muokkaa ilmoitusta</h3>
   <form action="/update_announcement" method="post">
     <p>
       Otsikko: <br />
