@@ -1,5 +1,6 @@
 """Main Flask application for the ice hockey club announcement service."""
 
+import math
 import secrets
 import sqlite3
 from flask import Flask, abort, flash, make_response, redirect, render_template, request, session
@@ -50,10 +51,26 @@ def parse_classes(all_classes):
 
 
 @app.route("/")
-def index():
-    """Render the front page listing all announcements."""
-    all_announcements = announcements.get_announcements()
-    return render_template("index.html", announcements=all_announcements)
+@app.route("/<int:page>")
+def index(page=1):
+    """Render the front page listing paginated announcements."""
+    page_size = 10
+    announcement_count = announcements.announcement_count()
+    page_count = math.ceil(announcement_count / page_size)
+    page_count = max(page_count, 1)
+
+    if page < 1:
+        return redirect("/1")
+    if page > page_count:
+        return redirect("/" + str(page_count))
+
+    all_announcements = announcements.get_announcements(page, page_size)
+    return render_template(
+        "index.html",
+        page=page,
+        page_count=page_count,
+        announcements=all_announcements,
+    )
 
 
 @app.route("/page/<int:announcement_id>")

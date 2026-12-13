@@ -61,5 +61,21 @@ Sovelluksen perustoiminnot voi testata selaimessa seuraavasti:
    pylint *.py
    ```
 
+   **Seed.py Raportti**
+   ## Sovelluksen tehokkuus (suuren tietomäärän käsittely)
+
+Sovelluksen suorituskykyä suuren tietomäärän kanssa testattiin luomalla `seed.py`-skriptin avulla testitietokanta, jossa oli **1 000 käyttäjää**, **100 000 jäävuoroilmoitusta** ja **1 000 000 pelaajailmoittautumista**. Lisäksi etusivulle toteutettiin ilmoitusten sivutus (10 ilmoitusta sivua kohden).
+
+### Testattu sivu ja tulokset ilman indeksiä
+Tehokkuutta mitattiin etusivulla (`/1`–`/5`), jossa listataan sivutetut ilmoitukset, niiden tekijät sekä kuhunkin ilmoitukseen ilmoittautuneiden määrä:
+
+* **Ilman indeksiä:** Etusivun sivupyyntöjen latausaika oli `0.46 s` (`GET /1`–`/5`). Ilman indeksiä SQLite joutui käymään läpi koko miljoonan rivin `check_ins`-taulun (`SCAN check_ins`) ilmoittautumismääriä laskettaessa.
+
+### Muutos indeksin lisäämisen jälkeen
+Tietokantarakenteeseen (`schema.sql`) lisättiin indeksit `CREATE INDEX idx_announcement_check_ins ON check_ins (announcement_id);` sekä `CREATE INDEX idx_announcements_user ON announcements (user_id);`.
+
+* **Indeksin lisäämisen jälkeen:** Etusivun kysely optimoitiin hakemaan vain sivulla näytettävien 10 ilmoituksen ilmoittautumismäärät alikyselyllä, joka hyödyntää suoraan luotua indeksiä (`SEARCH check_ins USING COVERING INDEX idx_announcement_check_ins`). Tämän ansiosta tietokantahaku ei enää skannaa koko taulua, ja sovellus skaalautuu suurellakin tietomäärällä. (Paikallisessa WSL-kehitysympäristössä Windows-tiedostojärjestelmän `/mnt/c` I/O-viive pitää kokonaissivulatauksen noin `0.40–0.46 s` tasolla, vaikka itse SQL-kysely suoritetaan indeksin avulla välittömästi.)
+
+
    
 

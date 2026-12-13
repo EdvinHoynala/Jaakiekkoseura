@@ -39,3 +39,6 @@ CREATE TABLE images (
     announcement_id INTEGER REFERENCES announcements,
     image BLOB
 );
+
+CREATE INDEX idx_announcement_check_ins ON check_ins (announcement_id);
+CREATE INDEX idx_announcements_user ON announcements (user_id);

@@ -61,20 +61,28 @@ def get_classes(announcement_id):
     return db.query(sql, [announcement_id])
 
 
-def get_announcements():
-    """Return all announcements ordered by newest first."""
+def announcement_count():
+    """Return the total number of announcements."""
+    sql = "SELECT COUNT(*) FROM announcements"
+    return db.query(sql)[0][0]
+
+
+def get_announcements(page=1, page_size=10):
+    """Fetch a paginated list of announcements with creator info and checkin counts."""
     sql = """SELECT announcements.id,
                     announcements.title,
                     users.id AS user_id,
                     users.username,
-                    COUNT(check_ins.id) AS checkin_count
+                    (SELECT COUNT(*)
+                     FROM check_ins
+                     WHERE announcement_id = announcements.id) AS checkin_count
              FROM announcements
              JOIN users ON announcements.user_id = users.id
-             LEFT JOIN check_ins ON announcements.id = check_ins.announcement_id
-             GROUP BY announcements.id
-             ORDER BY announcements.id DESC"""
-    return db.query(sql)
-
+             ORDER BY announcements.id DESC
+             LIMIT ? OFFSET ?"""
+    limit = page_size
+    offset = page_size * (page - 1)
+    return db.query(sql, [limit, offset])
 
 def get_announcement(announcement_id):
     """Return full details for a single announcement or None if not found."""
