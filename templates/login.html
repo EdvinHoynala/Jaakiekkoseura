@@ -1,22 +1,19 @@
 {% extends "layout.html" %}
 
-{% block title %}Kirjautuminen{% endblock %}
+{% block title %}Kirjaudu sisään{% endblock %}
 
 {% block content %}
-  <h1>Kirjaudu sisään</h1>
-  <form action="/login" method="post">
-    <p>
-      Tunnus: <br />
-      <input type="text" name="username" required />
-    </p>
-    <p>
-      Salasana: <br />
-      <input type="password" name="password" required />
-    </p>
-    <input type="submit" value="Kirjaudu" />
-  </form>
+<h2>Kirjaudu sisään</h2>
+
+<form action="/login" method="post">
   <p>
-    <a href="/register">Luo tunnus</a> |
-    <a href="/">Takaisin etusivulle</a>
+    <label for="username">Käyttäjätunnus:</label><br />
+    <input type="text" name="username" id="username" value="{{ username or '' }}" required />
   </p>
+  <p>
+    <label for="password">Salasana:</label><br />
+    <input type="password" name="password" id="password" required />
+  </p>
+  <input type="submit" value="Kirjaudu" />
+</form>
 {% endblock %}

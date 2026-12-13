@@ -82,6 +82,7 @@ def new_announcement():
     return render_template(
         "new_announcement.html",
         classes=all_classes,
+        selected_classes={},
         title="",
         description="",
         min_players="",
@@ -98,6 +99,7 @@ def create_announcement():
     description = request.form["description"].strip()
     min_players_raw = request.form["min_players"].strip()
     all_classes = announcements.get_all_classes()
+    selected_classes = parse_classes(all_classes)
 
     error = None
     min_players = 0
@@ -115,12 +117,12 @@ def create_announcement():
         return render_template(
             "new_announcement.html",
             classes=all_classes,
+            selected_classes=dict(selected_classes),
             title=title,
             description=description,
             min_players=min_players_raw,
         )
 
-    selected_classes = parse_classes(all_classes)
     user_id = session["user_id"]
     announcements.add_announcement(title, description, min_players, user_id, selected_classes)
     flash("Ilmoitus on luotu!")
@@ -191,6 +193,7 @@ def update_announcement():
     description = request.form["description"].strip()
     min_players_raw = request.form["min_players"].strip()
     all_classes = announcements.get_all_classes()
+    selected_classes = parse_classes(all_classes)
 
     error = None
     min_players = 0
@@ -211,15 +214,13 @@ def update_announcement():
             "description": description,
             "min_players": min_players_raw,
         }
-        current_classes = dict(parse_classes(all_classes))
         return render_template(
             "edit_announcement.html",
             announcement=edited,
             classes=all_classes,
-            current_classes=current_classes,
+            current_classes=dict(selected_classes),
         )
 
-    selected_classes = parse_classes(all_classes)
     announcements.update_announcement(
         announcement_id, title, description, min_players, selected_classes
     )
@@ -251,7 +252,7 @@ def remove_announcement(announcement_id):
 @app.route("/find_announcement")
 def find_announcement():
     """Search announcements using an optional query parameter."""
-    query = request.args.get("query")
+    query = request.args.get("query", "")
     results = announcements.find_announcements(query) if query else []
     return render_template("find_announcement.html", query=query, results=results)
 

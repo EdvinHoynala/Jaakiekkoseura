@@ -3,39 +3,39 @@
 {% block title %}Muokkaa ilmoitusta{% endblock %}
 
 {% block content %}
-  <h2>{{ announcement.title }}</h2>
-  <h3>Muokkaa ilmoitusta</h3>
-  <form action="/update_announcement" method="post">
-    <p>
-      Otsikko: <br />
-      <textarea rows="4" cols="20" name="title" maxlength="50" required>{{ announcement.title }}</textarea>
-    </p>
-    <p>
-      Kuvaus: <br />
-      <textarea rows="10" cols="60" name="description" maxlength="1000" required>{{ announcement.description }}</textarea>
-    </p>
-    <p>
-      Pelaajien vähimmäismäärä (8–20): <br />
-      <input type="text" name="min_players" size="2" maxlength="2" pattern="([89]|1[0-9]|20)" value="{{ announcement.min_players }}" required /> KPL
-    </p>
-    <input type="hidden" name="announcement_id" value="{{ announcement.id }}" />
-    {% for class in all_classes %}
-    <p>
-      {{ class }}: <br />
-      <select name="classes">
-        <option value="">(Valitse)</option>
-      {% for option in all_classes[class] %}
-        {% if classes[class] == option %}
-        <option value="{{ class }}:{{ option }}" selected>{{ option }}</option>
-        {% else %}
-        <option value="{{ class }}:{{ option }}">{{ option }}</option>
-        {% endif %}
+<h2>Muokkaa ilmoitusta</h2>
+
+<form action="/update_announcement" method="post">
+  <p>
+    <label for="title">Otsikko:</label><br />
+    <input type="text" name="title" id="title" maxlength="50" value="{{ announcement.title or '' }}" required />
+  </p>
+  <p>
+    <label for="description">Kuvaus:</label><br />
+    <textarea name="description" id="description" rows="8" cols="60" maxlength="1000" required>{{ announcement.description or '' }}</textarea>
+  </p>
+  <p>
+    <label for="min_players">Pelaajien vähimmäismäärä (8–20):</label><br />
+    <input type="text" name="min_players" id="min_players" size="2" maxlength="2" pattern="([89]|1[0-9]|20)" value="{{ announcement.min_players or '' }}" required />
+  </p>
+
+  {% for class_title, options in all_classes.items() %}
+  <p>
+    <label for="class_{{ loop.index }}">{{ class_title }}:</label><br />
+    <select name="classes" id="class_{{ loop.index }}">
+      <option value="">(ei valintaa)</option>
+      {% for option in options %}
+      <option value="{{ class_title }}:{{ option }}"
+        {% if classes and classes.get(class_title) == option %}selected{% endif %}>
+        {{ option }}
+      </option>
       {% endfor %}
-      </select>
-    </p>
-    {% endfor %}
-    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
-    <input type="submit" value="Muokkaa ilmoitusta" />
-  </form>
-  <p><a href="/page/{{ announcement.id }}">Takaisin ilmoitukseen</a></p>
+    </select>
+  </p>
+  {% endfor %}
+
+  <input type="hidden" name="announcement_id" value="{{ announcement.id }}" />
+  <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
+  <input type="submit" value="Tallenna muutokset" />
+</form>
 {% endblock %}
