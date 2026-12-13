@@ -19,7 +19,7 @@
   </p>
   <ul>
     <li>Tarvittava pelaajien vähimmäismäärä: {{ announcement.vähimmäismäärä }} KPL</li>
-    <li>Ilmoittaja: <a href="/user/{{ announcement.user_id }}">{{ announcement.username }}</a></li>li>
+    <li>Ilmoittaja: <a href="/user/{{ announcement.user_id }}">{{ announcement.username }}</a></li>
   {% if classes %}
     {% for class in classes %}
     <li>{{ class.title }}: {{ class.value }}</li>
