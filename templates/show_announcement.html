@@ -12,10 +12,10 @@
   </p>
   {% endif %}
   {% for image in images %}
-  <img src="/image/{{ image.id }}" />
+  <img src="/image/{{ image.id }}" alt="Ilmoituksen kuva" />
   {% endfor %}
   <p>
-    {{ announcement.description }}
+    {{ announcement.description | show_lines }}
   </p>
   <ul>
     <li>Tarvittava pelaajien vähimmäismäärä: {{ announcement.vähimmäismäärä }} KPL</li>
