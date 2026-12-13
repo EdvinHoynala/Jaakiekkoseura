@@ -1,28 +1,95 @@
+/* Perusasetukset: jääkiekkokaukalon jää + kaukalon siniviivat reunoilla + vesileimalogo */
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background: 
-    linear-gradient(rgba(230, 242, 250, 0.92), rgba(244, 247, 250, 0.95)),
-    url("/static/logo.webp") no-repeat center 220px / 480px,
-    linear-gradient(180deg, #e6f2fa 0%, #f4f7fa 45%, #e9eef3 100%);
-  background-color: #f4f7fa;
+  background:
+    /* Keskellä oleva haalea seuralogo */
+    linear-gradient(rgba(235, 245, 253, 0.90), rgba(244, 248, 252, 0.93)),
+    url("/static/logo.webp") no-repeat center 260px / 440px,
+    /* Kaukalon siniviivat vasemmassa ja oikeassa reunassa */
+    linear-gradient(
+      90deg,
+      #dbeafe 0px,
+      #dbeafe 28px,
+      #2563eb 28px,
+      #2563eb 36px,
+      transparent 36px,
+      transparent calc(100% - 36px),
+      #2563eb calc(100% - 36px),
+      #2563eb calc(100% - 28px),
+      #dbeafe calc(100% - 28px),
+      #dbeafe 100%
+    ),
+    /* Jään perusväri */
+    linear-gradient(180deg, #e6f2fa 0%, #f4f7fa 50%, #e9eef3 100%);
+  background-attachment: fixed;
   color: #1c2b3a;
   max-width: 50em;
   margin: 0 auto;
-  padding: 28px 24px 48px 24px;
+  padding: 28px 36px 56px 36px;
   line-height: 1.6;
   min-height: 100vh;
+  position: relative;
 }
 
-h1 {
-  background: linear-gradient(135deg, #2b6cb0 0%, #5a9bd5 60%, #8ec5fc 100%);
+/* Hauska lisäys sivun reunoille: jääkiekkomaila ja kiekko / jääkiteet sivuilla */
+body::before,
+body::after {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 26px;
+  letter-spacing: 8px;
+  writing-mode: vertical-rl;
+  opacity: 0.35;
+  pointer-events: none;
+  user-select: none;
+}
+
+body::before {
+  content: "🏒 ❄️ 🥅 ❄️ 🏒";
+  left: 48px;
+}
+
+body::after {
+  content: "🏒 ❄️ 🏆 ❄️ 🏒";
+  right: 48px;
+}
+
+/* Pääotsikko (vain ylimmälle Jääkiekkoseura-otsikolle) + jääkiekkokuva oikealle */
+body > h1:first-of-type {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #1e4e8c 0%, #3b82c4 55%, #7cc0f8 100%);
   color: #ffffff;
-  padding: 20px 26px;
-  border-radius: 12px;
-  border-bottom: 4px solid #b8c4d0;
-  box-shadow: 0 6px 18px rgba(43, 108, 176, 0.18);
+  padding: 14px 24px;
+  border-radius: 14px;
+  border-bottom: 4px solid #cbd5e1;
+  box-shadow: 0 8px 20px rgba(30, 78, 140, 0.22);
   margin-top: 0;
   margin-bottom: 20px;
   letter-spacing: 0.5px;
+}
+
+/* Kuva suoraan Jääkiekkoseura-tekstin oikealle puolelle */
+body > h1:first-of-type::after {
+  content: "";
+  display: inline-block;
+  width: 64px;
+  height: 64px;
+  background: #ffffff url("/static/logo.webp") no-repeat center / contain;
+  border-radius: 50%;
+  border: 3px solid #cbd5e1;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
+  flex-shrink: 0;
+}
+
+/* Sivun sisäiset pääotsikot (esim. ilmoituksen otsikko "Helsingin Jäähalli") */
+h1 {
+  color: #1e4e8c;
+  border-bottom: 3px solid #7aa7d9;
+  padding-bottom: 8px;
+  margin-top: 24px;
 }
 
 h2 {
@@ -36,6 +103,7 @@ h3 {
   color: #2c5282;
 }
 
+/* Linkit */
 a {
   color: #1d5fa7;
   text-decoration: none;
@@ -48,18 +116,20 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Kirjautumistieto ja navigaatiolinkit */
 body > p:nth-of-type(1),
 body > p:nth-of-type(2) {
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.92);
   border: 1px solid #cbd5e1;
-  border-left: 4px solid #7aa7d9;
+  border-left: 4px solid #3b82c4;
   padding: 10px 16px;
   border-radius: 8px;
   box-shadow: 0 2px 6px rgba(148, 163, 184, 0.12);
 }
 
+/* Ilmoituskortit (.announcement) */
 .announcement {
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.94);
   border: 1px solid #cbd5e1;
   border-left: 4px solid #5a9bd5;
   border-radius: 10px;
@@ -75,6 +145,7 @@ body > p:nth-of-type(2) {
   border-color: #93c5fd;
 }
 
+/* Flash-ilmoitukset */
 .info,
 p > b {
   display: block;
@@ -89,8 +160,9 @@ p > b {
   box-shadow: 0 2px 8px rgba(59, 130, 246, 0.12);
 }
 
+/* Lomakkeet */
 form {
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.94);
   border: 1px solid #cbd5e1;
   border-radius: 12px;
   padding: 20px 24px;
@@ -103,6 +175,7 @@ label {
   color: #2d3e50;
 }
 
+/* Tekstikentät ja valikot */
 input[type="text"],
 input[type="password"],
 textarea,
@@ -120,6 +193,8 @@ select {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
+/* Pienet numerokentät (esim. pelaajamäärä ja 1-2 pelaajaa) */
+input[type="text"][size="1"],
 input[type="text"][size="2"] {
   width: 72px;
 }
@@ -134,6 +209,7 @@ select:focus {
   box-shadow: 0 0 0 3px rgba(90, 155, 213, 0.22);
 }
 
+/* Painikkeet: hopean ja vaaleansinisen liukuväri */
 input[type="submit"],
 button {
   background: linear-gradient(135deg, #3b82c4 0%, #63a4de 100%);
@@ -160,6 +236,7 @@ button:active {
   transform: translateY(0);
 }
 
+/* Listat ja vaakaviivat */
 ul {
   padding-left: 20px;
 }
@@ -174,10 +251,19 @@ hr {
   margin: 22px 0;
 }
 
+/* Kuvat */
 img {
   max-width: 100%;
   border-radius: 10px;
   border: 2px solid #cbd5e1;
   box-shadow: 0 4px 12px rgba(100, 116, 139, 0.15);
   margin: 8px 0;
+}
+
+/* Piilotetaan reunakoristeet kapeilla ruuduilla */
+@media (max-width: 960px) {
+  body::before,
+  body::after {
+    display: none;
+  }
 }
