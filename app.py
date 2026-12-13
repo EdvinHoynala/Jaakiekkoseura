@@ -336,7 +336,7 @@ def create():
     password2 = request.form.get("password2", "")
 
     if not username or len(username) > 30:
-        flash("VIRHE: Käyttäjätunnuksen on oltava 1-30 merkkiä pitkä (pelkät välilyönnit eivät kelpaa).")
+        flash("VIRHE: Käyttäjätunnuksen on oltava 1-30 merkkiä pitkä.")
         return redirect("/register")
 
     if len(password1) < 4:
